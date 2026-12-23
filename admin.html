@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Super Admin Dashboard | Exprex Cargo</title>
-    <link rel="icon" type="image/png" href="images/logo-footer.png">
+    <link rel="icon" type="image/png" href="/images/logo-footer.png">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -40,8 +40,8 @@
             <div class="flex items-center justify-between h-16">
                 <!-- Brand Logo -->
                 <div class="flex items-center gap-4">
-                    <a href="index.html" class="flex items-center gap-3">
-                        <img src="images/logo-footer.png" alt="Exprex Cargo" class="h-9 w-auto object-contain">
+                    <a href="/index.html" class="flex items-center gap-3">
+                        <img src="/images/logo-footer.png" alt="Exprex Cargo" class="h-9 w-auto object-contain">
                     </a>
                     <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-500/20 text-primary-300 border border-primary-500/30">
                         Admin Portal
@@ -54,7 +54,7 @@
                         <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
                         <span id="userDisplayName">Super Admin</span>
                     </div>
-                    <a href="order.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold border border-white/10 transition-all">
+                    <a href="/order.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold border border-white/10 transition-all">
                         <i class="fas fa-radar"></i>
                         <span>Live Tracking</span>
                     </a>
@@ -609,7 +609,7 @@
     <script>
         const token = localStorage.getItem('exprex_cargo_token');
         if (!token) {
-            window.location.href = 'login.html';
+            window.location.href = '/login.html';
         }
 
         const user = JSON.parse(localStorage.getItem('exprex_cargo_user') || '{}');
@@ -743,7 +743,7 @@
         document.getElementById('logoutBtn').addEventListener('click', () => {
             localStorage.removeItem('exprex_cargo_token');
             localStorage.removeItem('exprex_cargo_user');
-            window.location.href = 'login.html';
+            window.location.href = '/login.html';
         });
 
         // Fetch Dashboard Shipments
@@ -758,7 +758,7 @@
 
                 if (res.status === 401 || res.status === 403) {
                     localStorage.removeItem('exprex_cargo_token');
-                    window.location.href = 'login.html';
+                    window.location.href = '/login.html';
                     return;
                 }
 
@@ -841,7 +841,7 @@
 
                 tr.innerHTML = `
                     <td class="py-4 px-4 sm:px-6">
-                        <a href="order.html?tracking_number=${encodeURIComponent(s.trackingNumber)}" target="_blank" class="font-bold text-primary-400 hover:text-primary-300 hover:underline">
+                        <a href="/order.html?tracking_number=${encodeURIComponent(s.trackingNumber)}" target="_blank" class="font-bold text-primary-400 hover:text-primary-300 hover:underline">
                             ${s.trackingNumber}
                         </a>
                         <span class="block text-[10px] text-slate-500 font-mono mt-0.5">${(s.serviceType || 'Standard').toUpperCase()}</span>
@@ -888,7 +888,7 @@
                             <button onclick="triggerAction('${s._id}', 'suspend')" title="Suspend Transit" class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-bold transition-all cursor-pointer"><i class="fas fa-ban"></i> Suspend</button>
                             <button onclick="triggerAction('${s._id}', 'confiscate')" title="Confiscate" class="px-2.5 py-1 rounded-lg bg-red-600/20 hover:bg-red-600/40 text-red-300 border border-red-600/30 text-xs font-bold transition-all cursor-pointer"><i class="fas fa-gavel"></i> Seize</button>
                             ` : ''}
-                            <a href="order.html?tracking_number=${encodeURIComponent(s.trackingNumber)}" target="_blank" title="Live Radar Track" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-semibold transition-all">
+                            <a href="/order.html?tracking_number=${encodeURIComponent(s.trackingNumber)}" target="_blank" title="Live Radar Track" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-semibold transition-all">
                                 Radar
                             </a>
                             <button onclick="openDeleteModal('${s._id}', '${s.trackingNumber}')" title="Delete Consignment" class="px-2.5 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 text-xs font-bold transition-all cursor-pointer">
