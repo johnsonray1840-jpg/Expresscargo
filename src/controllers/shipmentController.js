@@ -205,7 +205,7 @@ const createShipment = async (req, res, next) => {
     sendShipmentStatusAlert(
       shipment,
       'Your Shipment Has Been Registered & Dispatched',
-      `Your parcel is booked with Express Cargo. Track your delivery online with tracking number ${shipment.trackingNumber}.`,
+      `Your parcel is booked with Exprex Cargo. Track your delivery online with tracking number ${shipment.trackingNumber}.`,
       '#0284c7'
     );
 
@@ -1037,7 +1037,7 @@ const markDelivered = async (req, res, next) => {
     sendShipmentStatusAlert(
       shipment,
       'Shipment Delivered Successfully',
-      `Your consignment has been delivered to ${recipientName || shipment.recipient.name}. Thank you for shipping with Express Cargo.`,
+      `Your consignment has been delivered to ${recipientName || shipment.recipient.name}. Thank you for shipping with Exprex Cargo.`,
       '#16a34a'
     );
 

@@ -198,7 +198,7 @@ const shipmentSchema = new mongoose.Schema(
     },
     carrier: {
       type: String,
-      default: 'Express Cargo'
+      default: 'Exprex Cargo'
     },
     // Geographic Locations & Real-Time Coordinates
     origin: {

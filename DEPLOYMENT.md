@@ -1,6 +1,6 @@
-# Express Cargo - cPanel Shared Hosting Deployment Guide
+# Exprex Cargo - cPanel Shared Hosting Deployment Guide
 
-This guide provides step-by-step instructions for deploying the **Express Cargo** Node.js backend and connected static frontend onto any standard **cPanel shared hosting environment** (using CloudLinux / Phusion Passenger Node.js Selector).
+This guide provides step-by-step instructions for deploying the **Exprex Cargo** Node.js backend and connected static frontend onto any standard **cPanel shared hosting environment** (using CloudLinux / Phusion Passenger Node.js Selector).
 
 ---
 
@@ -17,7 +17,7 @@ This guide provides step-by-step instructions for deploying the **Express Cargo*
 1. In your local development machine, create a zip archive of the project root (excluding `node_modules` and `.git`).
 2. Log in to your **cPanel Dashboard** and open **File Manager**.
 3. Navigate to your desired application directory:
-   - For primary domain: `/home/<cpanel_user>/public_html` or `/home/<cpanel_user>/express-cargo`
+   - For primary domain: `/home/<cpanel_user>/public_html` or `/home/<cpanel_user>/exprex-cargo`
 4. Click **Upload**, upload your `.zip` archive, and click **Extract**.
 
 ---
@@ -35,8 +35,8 @@ This guide provides step-by-step instructions for deploying the **Express Cargo*
 ---
 
 ## Step 4: Configure Application Root & URL
-1. **Application root**: Enter the folder where you extracted the project (e.g., `public_html` or `express-cargo`).
-2. **Application URL**: Select your domain or subdomain (e.g., `express-cargo.ltd` or `tracking.yourdomain.com`).
+1. **Application root**: Enter the folder where you extracted the project (e.g., `public_html` or `exprex-cargo`).
+2. **Application URL**: Select your domain or subdomain (e.g., `exprex-cargo.ltd` or `tracking.yourdomain.com`).
 
 ---
 
@@ -73,7 +73,7 @@ In the **Setup Node.js App** interface, scroll to **Environment variables** and 
 | `SMTP_PORT` | `465` (SSL) or `587` (TLS) | SMTP Port |
 | `SMTP_USER` | `dispatch@yourdomain.com` | SMTP Username |
 | `SMTP_PASSWORD` | `your_secure_password_or_api_key` | SMTP Password / API Key |
-| `SMTP_FROM` | `"Express Cargo" <dispatch@yourdomain.com>` | Default Sender Name & Email |
+| `SMTP_FROM` | `"Exprex Cargo" <dispatch@yourdomain.com>` | Default Sender Name & Email |
 | `CLOUDINARY_CLOUD_NAME` | `your_cloud_name` | Cloudinary Account Name |
 | `CLOUDINARY_API_KEY` | `your_api_key` | Cloudinary API Key |
 | `CLOUDINARY_API_SECRET` | `your_api_secret` | Cloudinary API Secret |

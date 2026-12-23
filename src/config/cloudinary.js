@@ -64,7 +64,7 @@ if (isCloudinaryConfigured) {
     params: async (req, file) => {
       const isPdf = file.mimetype === 'application/pdf';
       return {
-        folder: 'express-cargo/documents',
+        folder: 'exprex-cargo/documents',
         resource_type: isPdf ? 'raw' : 'auto',
         allowed_formats: ['jpg', 'jpeg', 'png', 'pdf', 'webp', 'doc', 'docx'],
         public_id: `doc_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`
@@ -76,7 +76,7 @@ if (isCloudinaryConfigured) {
   const imageStorage = new CloudinaryStorage({
     cloudinary,
     params: {
-      folder: 'express-cargo/cargo-images',
+      folder: 'exprex-cargo/cargo-images',
       resource_type: 'image',
       allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
       transformation: [{ quality: 'auto', fetch_format: 'auto' }]

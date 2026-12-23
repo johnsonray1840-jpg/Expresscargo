@@ -1,5 +1,5 @@
 /**
- * Branded Luxury Email Templates for Express Cargo
+ * Branded Luxury Email Templates for Exprex Cargo
  * Soothing, realistic, and highly professional international air cargo milestone notifications
  */
 
@@ -79,7 +79,7 @@ const renderMilestoneEmailHtml = ({
   const destCountry = (shipment.destination && shipment.destination.country) || '';
   const senderName = (shipment.sender && shipment.sender.name) || 'Shipper';
   const recipientName = (shipment.recipient && shipment.recipient.name) || 'Consignee';
-  const carrier = shipment.carrier || 'Express Cargo Global';
+  const carrier = shipment.carrier || 'Exprex Cargo Global';
   const serviceType = (shipment.serviceType || 'Air Express').replace(/_/g, ' ').toUpperCase();
 
   const pkg0 = shipment.packages && shipment.packages[0];
@@ -94,7 +94,7 @@ const renderMilestoneEmailHtml = ({
   const etaFormatted = eta ? (eta.includes && eta.includes(',') ? eta : new Date(eta).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })) : 'On Schedule';
 
   const currentStep = milestoneStage ? milestoneStage.step : (progressPercentage >= 100 ? 6 : progressPercentage >= 85 ? 5 : progressPercentage >= 70 ? 4 : progressPercentage >= 30 ? 3 : progressPercentage >= 15 ? 2 : 1);
-  const targetUrl = trackingUrl || `${process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',')[0] : 'https://express-cargo.ltd'}/order.html?tracking=${trackingNumber}`;
+  const targetUrl = trackingUrl || `${process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',')[0] : 'https://exprex-cargo.ltd'}/order.html?tracking=${trackingNumber}`;
 
   // Current physical location details
   const currLoc = shipment.currentLocation || shipment.currentCoordinates || {};
@@ -151,7 +151,7 @@ const renderMilestoneEmailHtml = ({
               <tr>
                 <td style="background: linear-gradient(135deg, #0B1F3A 0%, #071526 100%); padding: 32px 28px; text-align: center; border-bottom: 3px solid #D97706;">
                   <div style="font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; text-transform: uppercase;">
-                    Express Cargo Global
+                    Exprex Cargo Global
                   </div>
                   <div style="font-size: 11px; color: #93c5fd; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; font-weight: 600;">
                     International Air &amp; Ocean Logistics
@@ -264,13 +264,13 @@ const renderMilestoneEmailHtml = ({
               <tr>
                 <td style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 24px; text-align: center;">
                   <div style="font-size: 12px; font-weight: bold; color: #0B1F3A; margin-bottom: 4px;">
-                    Express Cargo Dispatch &amp; Logistics Control
+                    Exprex Cargo Dispatch &amp; Logistics Control
                   </div>
                   <div style="font-size: 11px; color: #64748b; line-height: 1.5;">
-                    Support: <a href="mailto:support@express-cargo.ltd" style="color: #0284c7; text-decoration: none;">support@express-cargo.ltd</a> &bull; 24/7 Global Air &amp; Ocean Dispatch
+                    Support: <a href="mailto:support@exprex-cargo.ltd" style="color: #0284c7; text-decoration: none;">support@exprex-cargo.ltd</a> &bull; 24/7 Global Air &amp; Ocean Dispatch
                   </div>
                   <div style="font-size: 10px; color: #94a3b8; margin-top: 12px;">
-                    &copy; ${new Date().getFullYear()} Express Cargo. Confidential &amp; Tamper-Sealed Courier Telemetry.
+                    &copy; ${new Date().getFullYear()} Exprex Cargo. Confidential &amp; Tamper-Sealed Courier Telemetry.
                   </div>
                 </td>
               </tr>

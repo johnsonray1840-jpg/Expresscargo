@@ -25,7 +25,7 @@ const getEmailSettings = async (req, res, next) => {
           smtpPort: envConfig.port || 465,
           smtpUser: envConfig.user || 'resend',
           secure: envConfig.secure,
-          fromName: envConfig.fromName || 'Express-Cargo',
+          fromName: envConfig.fromName || 'Exprex-Cargo',
           fromEmail: envConfig.fromEmail || 'no_reply@vertexcapitals.ltd',
           isPasswordSet: Boolean(envConfig.pass || envConfig.resendApiKey),
           source: 'environment',
@@ -44,7 +44,7 @@ const getEmailSettings = async (req, res, next) => {
         smtpPort: parseInt(val.smtpPort || '465', 10),
         smtpUser: val.smtpUser || 'resend',
         secure: val.secure !== undefined ? Boolean(val.secure) : true,
-        fromName: val.fromName || 'Express-Cargo',
+        fromName: val.fromName || 'Exprex-Cargo',
         fromEmail: val.fromEmail || 'no_reply@vertexcapitals.ltd',
         isPasswordSet: Boolean(val.smtpPass || val.resendApiKey || envConfig.resendApiKey),
         source: 'database',
@@ -114,7 +114,7 @@ const updateEmailSettings = async (req, res, next) => {
       smtpPort: parsedPort,
       smtpUser: (smtpUser || 'resend').trim(),
       smtpPass: resolvedPassword,
-      fromName: (fromName || 'Express-Cargo').trim(),
+      fromName: (fromName || 'Exprex-Cargo').trim(),
       fromEmail: cleanFromEmail,
       secure: parsedSecure
     };
@@ -190,30 +190,30 @@ const testEmailSettings = async (req, res, next) => {
       });
     }
 
-    const testSubject = '✅ Express Cargo - Resend Email Delivery Verified';
+    const testSubject = '✅ Exprex Cargo - Resend Email Delivery Verified';
     const testHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 24px; border: 1px solid #10b981; border-radius: 12px; background: #ffffff;">
         <div style="text-align: center; margin-bottom: 20px;">
-          <h2 style="color: #0B1F3A; margin: 0; font-size: 22px;">Express Cargo</h2>
+          <h2 style="color: #0B1F3A; margin: 0; font-size: 22px;">Exprex Cargo</h2>
           <span style="font-size: 13px; color: #10b981; font-weight: bold; background: #ecfdf5; padding: 4px 12px; border-radius: 999px; display: inline-block; margin-top: 8px;">
             Resend Email Delivery Verified
           </span>
         </div>
         <p style="color: #334155; font-size: 14px; line-height: 1.6;">Hello Administrator,</p>
         <p style="color: #334155; font-size: 14px; line-height: 1.6;">
-          This is a test notification confirming that your <strong>Resend</strong> email dispatch integration is active and operating seamlessly for <strong>Express Cargo</strong>.
+          This is a test notification confirming that your <strong>Resend</strong> email dispatch integration is active and operating seamlessly for <strong>Exprex Cargo</strong>.
         </p>
         <div style="background-color: #f0fdf4; border-left: 4px solid #10b981; padding: 14px; margin: 20px 0; border-radius: 6px;">
           <p style="margin: 0; color: #065f46; font-size: 13px;"><strong>Dispatched At:</strong> ${new Date().toUTCString()}</p>
           <p style="margin: 6px 0 0 0; color: #065f46; font-size: 13px;"><strong>Provider:</strong> Resend Unified Engine</p>
         </div>
-        <p style="color: #94a3b8; font-size: 12px; text-align: center; margin-top: 24px;">&copy; Express Cargo Global Operations</p>
+        <p style="color: #94a3b8; font-size: 12px; text-align: center; margin-top: 24px;">&copy; Exprex Cargo Global Operations</p>
       </div>
     `;
 
     let customFrom = null;
     if (fromName || fromEmail) {
-      customFrom = formatFromAddress(fromName || 'Express-Cargo', fromEmail || 'no_reply@vertexcapitals.ltd');
+      customFrom = formatFromAddress(fromName || 'Exprex-Cargo', fromEmail || 'no_reply@vertexcapitals.ltd');
     }
 
     const result = await sendOutboundEmail({

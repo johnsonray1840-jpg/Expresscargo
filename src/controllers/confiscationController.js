@@ -136,7 +136,7 @@ const confiscateShipment = async (req, res, next) => {
     sendShipmentStatusAlert(
       shipment,
       'CRITICAL: Official Consignment Confiscation Notice',
-      `This is an official notification from Express Cargo Dispatch & Logistics Control regarding Consignment ${shipment.trackingNumber}. We regret to inform you that your shipment has been intercepted and confiscated by ${confiscatingAuthority}. <br><br><strong>Stated Reason for Seizure:</strong> ${reason}.<br><br>As a result, all active transit operations for this consignment have been indefinitely halted. The physical parcel is currently secured under the strict jurisdiction of the confiscating authority. To appeal this action, submit clearance documents, or request further legal information, please contact our regulatory support division immediately.`
+      `This is an official notification from Exprex Cargo Dispatch & Logistics Control regarding Consignment ${shipment.trackingNumber}. We regret to inform you that your shipment has been intercepted and confiscated by ${confiscatingAuthority}. <br><br><strong>Stated Reason for Seizure:</strong> ${reason}.<br><br>As a result, all active transit operations for this consignment have been indefinitely halted. The physical parcel is currently secured under the strict jurisdiction of the confiscating authority. To appeal this action, submit clearance documents, or request further legal information, please contact our regulatory support division immediately.`
     ).catch((err) => logger.warn('Failed to send confiscation email:', err.message));
 
     res.status(200).json({

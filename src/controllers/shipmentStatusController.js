@@ -9,7 +9,7 @@ const logger = require('../utils/logger');
 const STATUS_CONFIG = {
   created: {
     title: 'Shipment Registered',
-    defaultDesc: 'Shipment order registered in Express Cargo system.',
+    defaultDesc: 'Shipment order registered in Exprex Cargo system.',
     color: '#0284c7',
     progress: 5
   },
@@ -21,7 +21,7 @@ const STATUS_CONFIG = {
   },
   picked_up: {
     title: 'Parcel Picked Up',
-    defaultDesc: 'Shipment collected by Express Cargo courier.',
+    defaultDesc: 'Shipment collected by Exprex Cargo courier.',
     color: '#0284c7',
     progress: 20
   },

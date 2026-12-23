@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Super Admin Dashboard | Express Cargo</title>
+    <title>Super Admin Dashboard | Exprex Cargo</title>
     <link rel="icon" type="image/png" href="images/logo-footer.png">
     
     <!-- Tailwind CSS -->
@@ -41,7 +41,7 @@
                 <!-- Brand Logo -->
                 <div class="flex items-center gap-4">
                     <a href="index.html" class="flex items-center gap-3">
-                        <img src="images/logo-footer.png" alt="Express Cargo" class="h-9 w-auto object-contain">
+                        <img src="images/logo-footer.png" alt="Exprex Cargo" class="h-9 w-auto object-contain">
                     </a>
                     <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-500/20 text-primary-300 border border-primary-500/30">
                         Admin Portal
@@ -607,12 +607,12 @@
 
     <!-- Application Script -->
     <script>
-        const token = localStorage.getItem('express_cargo_token');
+        const token = localStorage.getItem('exprex_cargo_token');
         if (!token) {
             window.location.href = 'login.html';
         }
 
-        const user = JSON.parse(localStorage.getItem('express_cargo_user') || '{}');
+        const user = JSON.parse(localStorage.getItem('exprex_cargo_user') || '{}');
         if (user && user.name) {
             document.getElementById('userDisplayName').textContent = user.name;
         }
@@ -673,7 +673,7 @@
             document.getElementById('editModalSubtitle').textContent = 'Consignment #' + s.trackingNumber;
             document.getElementById('editStatus').value = s.status || 'in_transit';
             document.getElementById('editServiceType').value = s.serviceType || 'standard_express';
-            document.getElementById('editCarrier').value = s.carrier || 'Express Cargo Global';
+            document.getElementById('editCarrier').value = s.carrier || 'Exprex Cargo Global';
             
             document.getElementById('editSenderName').value = s.sender?.name || '';
             document.getElementById('editSenderEmail').value = s.sender?.email || '';
@@ -741,8 +741,8 @@
 
         // Logout
         document.getElementById('logoutBtn').addEventListener('click', () => {
-            localStorage.removeItem('express_cargo_token');
-            localStorage.removeItem('express_cargo_user');
+            localStorage.removeItem('exprex_cargo_token');
+            localStorage.removeItem('exprex_cargo_user');
             window.location.href = 'login.html';
         });
 
@@ -757,7 +757,7 @@
                 });
 
                 if (res.status === 401 || res.status === 403) {
-                    localStorage.removeItem('express_cargo_token');
+                    localStorage.removeItem('exprex_cargo_token');
                     window.location.href = 'login.html';
                     return;
                 }

@@ -1,5 +1,5 @@
 /**
- * Express Cargo - Comprehensive End-to-End Test Suite (Section 36)
+ * Exprex Cargo - Comprehensive End-to-End Test Suite (Section 36)
  * Verifies all 19 functional criteria across Authentication, Authorization,
  * Shipment Lifecycle, Cargo, Tracking, Sockets, Emails, Errors, and Admin Controls.
  */
@@ -49,7 +49,7 @@ async function runAsyncTest(name, fn) {
 
 async function startTestSuite() {
   console.log(colors.bold('\n=================================================='));
-  console.log(colors.bold('   EXPRESS CARGO - AUTOMATED TEST SUITE (36)      '));
+  console.log(colors.bold('   EXPREX CARGO - AUTOMATED TEST SUITE (36)       '));
   console.log(colors.bold('==================================================\n'));
 
   // 1. REGISTRATION
@@ -68,7 +68,7 @@ async function startTestSuite() {
   // 2. LOGIN
   console.log(colors.cyan('\n2. User Login & Token Generation'));
   runTest('JWT sign & verify produces valid authenticated payload with user ID and role', () => {
-    const userPayload = { id: 'usr_admin_123', email: 'admin@expresscargo.com', role: 'admin' };
+    const userPayload = { id: 'usr_admin_123', email: 'admin@exprexcargo.com', role: 'admin' };
     const secret = 'test-secret-key-12345';
     const token = jwt.sign(userPayload, secret, { expiresIn: '1h' });
     assert.ok(token && typeof token === 'string');
@@ -76,7 +76,7 @@ async function startTestSuite() {
     const decoded = jwt.verify(token, secret);
     assert.strictEqual(decoded.id, 'usr_admin_123');
     assert.strictEqual(decoded.role, 'admin');
-    assert.strictEqual(decoded.email, 'admin@expresscargo.com');
+    assert.strictEqual(decoded.email, 'admin@exprexcargo.com');
   });
 
   // 3. AUTHENTICATION
@@ -334,11 +334,11 @@ async function startTestSuite() {
 
   runTest('Resend configuration and sender headers are parsed and formatted correctly', () => {
     const { formatFromAddress, parseFromAddress } = require('../src/config/email');
-    const formatted = formatFromAddress('Express-Cargo', 'no_reply@vertexcapitals.ltd');
-    assert.strictEqual(formatted, '"Express-Cargo" <no_reply@vertexcapitals.ltd>');
+    const formatted = formatFromAddress('Exprex-Cargo', 'no_reply@vertexcapitals.ltd');
+    assert.strictEqual(formatted, '"Exprex-Cargo" <no_reply@vertexcapitals.ltd>');
 
-    const parsed = parseFromAddress('Express-Cargo <no_reply@vertexcapitals.ltd>');
-    assert.strictEqual(parsed.name, 'Express-Cargo');
+    const parsed = parseFromAddress('Exprex-Cargo <no_reply@vertexcapitals.ltd>');
+    assert.strictEqual(parsed.name, 'Exprex-Cargo');
     assert.strictEqual(parsed.address, 'no_reply@vertexcapitals.ltd');
   });
 
@@ -377,7 +377,7 @@ async function startTestSuite() {
   runTest('AuditLog payload accurately captures administrative action and IP metadata', () => {
     const auditRecord = {
       admin: 'adm_999',
-      adminEmail: 'admin@expresscargo.com',
+      adminEmail: 'admin@exprexcargo.com',
       action: 'SHIPMENT_STATUS_CHANGED',
       resource: 'Shipment',
       resourceId: 'shp_777',
@@ -389,7 +389,7 @@ async function startTestSuite() {
     };
 
     assert.strictEqual(auditRecord.action, 'SHIPMENT_STATUS_CHANGED');
-    assert.strictEqual(auditRecord.adminEmail, 'admin@expresscargo.com');
+    assert.strictEqual(auditRecord.adminEmail, 'admin@exprexcargo.com');
     assert.strictEqual(auditRecord.previousValue.status, 'in_transit');
     assert.strictEqual(auditRecord.newValue.status, 'paused');
     assert.strictEqual(auditRecord.ipAddress, '192.168.1.100');

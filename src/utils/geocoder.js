@@ -52,7 +52,7 @@ async function geocodeAddressOnline(addressStr) {
         url,
         {
           headers: {
-            'User-Agent': 'ExpressCargoLogistics/2.0 (dispatch@express-cargo.ltd)'
+            'User-Agent': 'ExprexCargoLogistics/2.0 (dispatch@exprex-cargo.ltd)'
           },
           timeout: 4000
         },

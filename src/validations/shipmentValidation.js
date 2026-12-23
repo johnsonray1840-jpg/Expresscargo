@@ -85,7 +85,7 @@ const createShipmentSchema = z.object({
     .optional()
     .default('standard_express'),
   transportMode: z.string().optional().default('Air'),
-  carrier: z.string().optional().default('Express Cargo'),
+  carrier: z.string().optional().default('Exprex Cargo'),
   status: z
     .enum([
       'pending',

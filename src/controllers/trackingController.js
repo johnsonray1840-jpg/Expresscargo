@@ -528,7 +528,7 @@ const subscribeTrackingEmail = async (req, res, next) => {
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
             <div style="text-align: center; margin-bottom: 20px;">
-              <h2 style="color: #0B1F3A; margin: 0;">Express Cargo Global Tracking</h2>
+              <h2 style="color: #0B1F3A; margin: 0;">Exprex Cargo Global Tracking</h2>
               <p style="color: #64748b; font-size: 14px; margin-top: 4px;">Milestone Alert Subscription Confirmed</p>
             </div>
             <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border-left: 4px solid #0284c7; margin-bottom: 20px;">
@@ -537,7 +537,7 @@ const subscribeTrackingEmail = async (req, res, next) => {
             <p style="font-size: 13px; color: #64748b;">Route: <strong>${shipment.origin?.city || 'Origin'}</strong> &rarr; <strong>${shipment.destination?.city || 'Destination'}</strong></p>
             <p style="font-size: 13px; color: #64748b;">Current Status: <strong style="color: #0284c7;">${(shipment.status || 'In Transit').toUpperCase()}</strong></p>
             <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-            <p style="text-align: center; font-size: 12px; color: #94a3b8;">&copy; Express Cargo Global Logistics. All rights reserved.</p>
+            <p style="text-align: center; font-size: 12px; color: #94a3b8;">&copy; Exprex Cargo Global Logistics. All rights reserved.</p>
           </div>
         `,
         text: `Tracking Alerts Active for ${trackingNumber}. You will receive milestone updates.`,

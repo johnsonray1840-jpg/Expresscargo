@@ -1,7 +1,7 @@
 {
-  "name": "express-cargo-backend",
+  "name": "exprex-cargo-backend",
   "version": "1.0.0",
-  "description": "Ultra-premium Real-Time Cargo & Logistics Backend for Express Cargo",
+  "description": "Ultra-premium Real-Time Cargo & Logistics Backend for Exprex Cargo",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -17,7 +17,7 @@
     "realtime-tracking",
     "cpanel-ready"
   ],
-  "author": "Express Cargo",
+  "author": "Exprex Cargo",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^2.4.3",

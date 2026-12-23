@@ -8,7 +8,7 @@ let cachedConfigTimestamp = 0;
 const CACHE_TTL_MS = 60 * 1000; // 1 minute cache for DB settings
 
 /**
- * Format 'From' string properly: e.g. "Express-Cargo" <no_reply@vertexcapitals.ltd>
+ * Format 'From' string properly: e.g. "Exprex-Cargo" <no_reply@vertexcapitals.ltd>
  */
 const formatFromAddress = (name, email) => {
   const cleanEmail = (email || '').replace(/[<>]/g, '').trim();
@@ -16,7 +16,7 @@ const formatFromAddress = (name, email) => {
   if (cleanName && cleanEmail) {
     return `"${cleanName}" <${cleanEmail}>`;
   }
-  return cleanEmail || '"Express-Cargo" <no_reply@vertexcapitals.ltd>';
+  return cleanEmail || '"Exprex-Cargo" <no_reply@vertexcapitals.ltd>';
 };
 
 /**
@@ -25,19 +25,19 @@ const formatFromAddress = (name, email) => {
 const parseFromAddress = (rawFrom) => {
   if (!rawFrom) {
     return {
-      name: process.env.EMAIL_FROM_NAME || 'Express-Cargo',
+      name: process.env.EMAIL_FROM_NAME || 'Exprex-Cargo',
       address: process.env.EMAIL_FROM_ADDRESS || 'no_reply@vertexcapitals.ltd'
     };
   }
   const match = rawFrom.match(/(?:"?([^"]*)"?\s)?(?:<?(.+@[^>]+)>?)/);
   if (match) {
     return {
-      name: (match[1] || process.env.EMAIL_FROM_NAME || 'Express-Cargo').trim(),
+      name: (match[1] || process.env.EMAIL_FROM_NAME || 'Exprex-Cargo').trim(),
       address: (match[2] || process.env.EMAIL_FROM_ADDRESS || 'no_reply@vertexcapitals.ltd').trim()
     };
   }
   return {
-    name: process.env.EMAIL_FROM_NAME || 'Express-Cargo',
+    name: process.env.EMAIL_FROM_NAME || 'Exprex-Cargo',
     address: rawFrom.trim()
   };
 };
@@ -47,7 +47,7 @@ const parseFromAddress = (rawFrom) => {
  */
 const getActiveEmailConfig = async () => {
   const envParsedFrom = parseFromAddress(process.env.EMAIL_FROM);
-  const defaultFromName = process.env.EMAIL_FROM_NAME || envParsedFrom.name || 'Express-Cargo';
+  const defaultFromName = process.env.EMAIL_FROM_NAME || envParsedFrom.name || 'Exprex-Cargo';
   const defaultFromEmail = process.env.EMAIL_FROM_ADDRESS || envParsedFrom.address || 'no_reply@vertexcapitals.ltd';
   const defaultResendKey = process.env.RESEND_API_KEY || (process.env.SMTP_PASSWORD && process.env.SMTP_PASSWORD.startsWith('re_') ? process.env.SMTP_PASSWORD : '');
 

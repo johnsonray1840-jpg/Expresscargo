@@ -4,7 +4,7 @@ const User = require('../src/models/User');
 
 const email = process.argv[2];
 const password = process.argv[3];
-const name = process.argv[4] || 'Express Cargo Super Admin';
+const name = process.argv[4] || 'Exprex Cargo Super Admin';
 
 if (!email || !password) {
   console.error('\n❌ Error: Missing credentials!');

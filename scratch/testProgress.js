@@ -4,7 +4,7 @@ const { Shipment } = require('../src/models');
 const { calculateServerProgress } = require('../src/utils/timeCalculator');
 
 async function run() {
-  await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/express-cargo');
+  await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/exprex-cargo');
   const s = await Shipment.findOne({ status: 'in_transit' }).sort({ createdAt: -1 }).lean();
   if (!s) {
     console.log("No in_transit shipment found");

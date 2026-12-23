@@ -57,16 +57,21 @@ function transformHtml(content, pageName) {
   res = res.replace(/href=[\"']\/[\"']/g, 'href="index.html"');
 
   // 3. Replace Brand
-  res = res.replace(/Zoom Express Logistics/g, 'Express Cargo');
-  res = res.replace(/Zoom Express/g, 'Express Cargo');
-  res = res.replace(/ZoomExpress/g, 'Express Cargo');
-  res = res.replace(/zoomxpresslogistics\.com/g, 'express-cargo.ltd');
-  res = res.replace(/info@zoomxpresslogistics\.com/g, 'support@express-cargo.ltd');
-  res = res.replace(/info@express-cargo\.ltd/g, 'support@express-cargo.ltd');
+  res = res.replace(/Zoom Express Logistics/g, 'Exprex Cargo');
+  res = res.replace(/Zoom Express/g, 'Exprex Cargo');
+  res = res.replace(/ZoomExpress/g, 'Exprex Cargo');
+  res = res.replace(/Express Cargo/g, 'Exprex Cargo');
+  res = res.replace(/ExpressCargo/g, 'ExprexCargo');
+  res = res.replace(/zoomxpresslogistics\.com/g, 'exprex-cargo.ltd');
+  res = res.replace(/express-cargo\.ltd/g, 'exprex-cargo.ltd');
+  res = res.replace(/info@zoomxpresslogistics\.com/g, 'support@exprex-cargo.ltd');
+  res = res.replace(/info@express-cargo\.ltd/g, 'support@exprex-cargo.ltd');
+  res = res.replace(/support@express-cargo\.ltd/g, 'support@exprex-cargo.ltd');
 
   // 4. Tracking forms in header/footer/hero
   res = res.replace(/action=[\"']https?:\/\/zoomxpresslogistics\.com\/trackingresult[\"']/g, 'action="order.html" method="GET"');
   res = res.replace(/action=[\"']https?:\/\/express-cargo\.ltd\/trackingresult[\"']/g, 'action="order.html" method="GET"');
+  res = res.replace(/action=[\"']https?:\/\/exprex-cargo\.ltd\/trackingresult[\"']/g, 'action="order.html" method="GET"');
   res = res.replace(/name=[\"']order_id[\"']/g, 'name="tracking_number"');
 
   // 4b. Footer Logo & Translation Styling
@@ -74,8 +79,8 @@ function transformHtml(content, pageName) {
     let updatedFooter = footerHtml;
     // Replace logo inside footer with white edition and remove distorting invert filter
     updatedFooter = updatedFooter.replace(
-      /src=[\"']images\/J3vnilG6TddFEwFkWebd0LvUcwomzTgY4EFhaEDN\.png[\"']\s+alt=[\"']Express Cargo[\"']\s+class=[\"'][^\"']*?[\"']/gi,
-      'src="images/logo-footer.png" alt="Express Cargo" class="h-12 w-auto rounded-lg object-contain shadow-sm opacity-95 group-hover:opacity-100 transition-opacity"'
+      /src=[\"']images\/J3vnilG6TddFEwFkWebd0LvUcwomzTgY4EFhaEDN\.png[\"']\s+alt=[\"'](?:Express|Exprex) Cargo[\"']\s+class=[\"'][^\"']*?[\"']/gi,
+      'src="images/logo-footer.png" alt="Exprex Cargo" class="h-12 w-auto rounded-lg object-contain shadow-sm opacity-95 group-hover:opacity-100 transition-opacity"'
     );
     // Enhance translation wrapper with globe icon & sleek container
     updatedFooter = updatedFooter.replace(
@@ -212,7 +217,7 @@ function transformHtml(content, pageName) {
 
               <!-- Carrier & Service Type -->
               <div class="text-xs sm:text-sm text-slate-300 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span>Carrier: <strong id="resCarrier" class="text-white font-semibold">Express Cargo Global</strong></span>
+                <span>Carrier: <strong id="resCarrier" class="text-white font-semibold">Exprex Cargo Global</strong></span>
                 <span class="text-slate-500 hidden sm:inline">•</span>
                 <span>Service: <strong id="resServiceType" class="text-amber-400 font-semibold">Air Express</strong></span>
                 <span class="text-slate-500 hidden sm:inline">•</span>
@@ -498,8 +503,8 @@ function transformHtml(content, pageName) {
                 Need urgent assistance or customs clearance coordination? Global dispatch controllers are standing by 24/7.
               </p>
               <div class="space-y-2 pt-2 border-t border-slate-100 text-xs">
-                <a href="mailto:support@express-cargo.ltd" class="flex items-center justify-between p-2.5 sm:p-3 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold text-slate-700 transition-colors">
-                  <span class="flex items-center gap-2 truncate"><i class="fas fa-envelope text-primary-600 flex-shrink-0"></i> <span class="truncate">support@express-cargo.ltd</span></span>
+                <a href="mailto:support@exprex-cargo.ltd" class="flex items-center justify-between p-2.5 sm:p-3 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold text-slate-700 transition-colors">
+                  <span class="flex items-center gap-2 truncate"><i class="fas fa-envelope text-primary-600 flex-shrink-0"></i> <span class="truncate">support@exprex-cargo.ltd</span></span>
                   <i class="fas fa-arrow-right text-slate-400 flex-shrink-0 ml-1"></i>
                 </a>
                 <a href="contact.html" class="flex items-center justify-between p-2.5 sm:p-3 rounded-xl bg-slate-50 hover:bg-slate-100 font-semibold text-slate-700 transition-colors">
@@ -519,9 +524,9 @@ function transformHtml(content, pageName) {
         <!-- Waybill Header -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-slate-900 pb-4 gap-3">
           <div class="flex items-center gap-3">
-            <img src="images/logo-footer.png" alt="Express Cargo" class="h-8 sm:h-10 w-auto">
+            <img src="images/logo-footer.png" alt="Exprex Cargo" class="h-8 sm:h-10 w-auto">
             <div>
-              <h2 class="text-lg sm:text-xl font-extrabold tracking-tight uppercase text-[#0B1F3A]">Express Cargo Global</h2>
+              <h2 class="text-lg sm:text-xl font-extrabold tracking-tight uppercase text-[#0B1F3A]">Exprex Cargo Global</h2>
               <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-500 font-mono">Official International Air &amp; Ocean Waybill</span>
             </div>
           </div>
@@ -574,7 +579,7 @@ function transformHtml(content, pageName) {
           <div>
             <span class="text-[10px] text-slate-400 uppercase font-bold block">Carrier Authorization</span>
             <div class="h-10 sm:h-12 border-b border-dashed border-slate-400 mt-1 sm:mt-2 flex items-end">
-              <span class="font-serif italic text-slate-600 text-xs sm:text-sm">Express Cargo Dispatch Hub</span>
+              <span class="font-serif italic text-slate-600 text-xs sm:text-sm">Exprex Cargo Dispatch Hub</span>
             </div>
           </div>
           <div>
@@ -708,7 +713,7 @@ function transformHtml(content, pageName) {
         document.getElementById('trackingContent').classList.remove('hidden');
 
         document.getElementById('resTrackingNumber').textContent = shipment.trackingNumber || '--';
-        document.getElementById('resCarrier').textContent = shipment.carrier || 'Express Cargo Global';
+        document.getElementById('resCarrier').textContent = shipment.carrier || 'Exprex Cargo Global';
         document.getElementById('resServiceType').textContent = (shipment.serviceType || 'Air Express').replace(/_/g, ' ').toUpperCase();
         
         const progress = Math.min(100, Math.max(0, shipment.progressPercentage != null ? shipment.progressPercentage : (shipment.shipmentProgress || 0)));
@@ -958,7 +963,7 @@ function transformHtml(content, pageName) {
         activeMapTileLayer = L.tileLayer(tileUrl, {
           maxZoom: 19,
           subdomains: currentMapTheme === 'osm' ? 'abc' : 'abcd',
-          attribution: '&copy; OpenStreetMap contributors &bull; Express Cargo Global Telemetry'
+          attribution: '&copy; OpenStreetMap contributors &bull; Exprex Cargo Global Telemetry'
         });
 
         activeMapTileLayer.on('tileerror', function() {

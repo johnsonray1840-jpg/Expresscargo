@@ -23,7 +23,7 @@ const PORT = parseInt(process.env.PORT || '5000', 10);
 
 if (require.main === module) {
   server.listen(PORT, () => {
-    logger.info(`Express Cargo Backend running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+    logger.info(`Exprex Cargo Backend running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
   });
 }
 

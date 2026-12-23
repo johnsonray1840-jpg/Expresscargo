@@ -94,25 +94,25 @@ const sendShipmentStatusAlert = (shipment, statusTitle, statusMessage) => {
  * Send Email Verification Token
  */
 const sendVerificationEmail = async (user, token) => {
-  const verifyUrl = `${process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',')[0] : 'https://express-cargo.ltd'}/api/auth/verify-email/${token}`;
+  const verifyUrl = `${process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',')[0] : 'https://exprex-cargo.ltd'}/api/auth/verify-email/${token}`;
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
       <div style="border-bottom: 2px solid #0B1F3A; padding-bottom: 12px; margin-bottom: 20px;">
-        <h2 style="color: #0B1F3A; margin: 0;">Express Cargo</h2>
+        <h2 style="color: #0B1F3A; margin: 0;">Exprex Cargo</h2>
         <span style="font-size: 12px; color: #64748b;">Global Account Services</span>
       </div>
       <p style="font-size: 14px; color: #334155;">Hello <strong>${user.name}</strong>,</p>
-      <p style="font-size: 14px; color: #334155;">Thank you for registering with <strong>Express Cargo</strong>. Please confirm your email address by clicking the button below:</p>
+      <p style="font-size: 14px; color: #334155;">Thank you for registering with <strong>Exprex Cargo</strong>. Please confirm your email address by clicking the button below:</p>
       <div style="text-align: center; margin: 30px 0;">
         <a href="${verifyUrl}" style="background: #0284c7; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">Verify Email Address</a>
       </div>
-      <p style="color: #64748b; font-size: 12px;">If you didn't create an account with Express Cargo, you can safely ignore this email.</p>
+      <p style="color: #64748b; font-size: 12px;">If you didn't create an account with Exprex Cargo, you can safely ignore this email.</p>
     </div>
   `;
 
   return sendEmail({
     to: user.email,
-    subject: 'Verify Your Express Cargo Account',
+    subject: 'Verify Your Exprex Cargo Account',
     html,
     template: 'custom',
     event: 'USER_VERIFY_EMAIL',
@@ -124,15 +124,15 @@ const sendVerificationEmail = async (user, token) => {
  * Send Password Reset Token
  */
 const sendPasswordResetEmail = async (user, token) => {
-  const resetUrl = `${process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',')[0] : 'https://express-cargo.ltd'}/reset-password.html?token=${token}`;
+  const resetUrl = `${process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',')[0] : 'https://exprex-cargo.ltd'}/reset-password.html?token=${token}`;
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
       <div style="border-bottom: 2px solid #0B1F3A; padding-bottom: 12px; margin-bottom: 20px;">
-        <h2 style="color: #0B1F3A; margin: 0;">Express Cargo</h2>
+        <h2 style="color: #0B1F3A; margin: 0;">Exprex Cargo</h2>
         <span style="font-size: 12px; color: #64748b;">Security &amp; Password Recovery</span>
       </div>
       <p style="font-size: 14px; color: #334155;">Hello <strong>${user.name}</strong>,</p>
-      <p style="font-size: 14px; color: #334155;">You recently requested to reset your password for your Express Cargo account. Click the button below to proceed:</p>
+      <p style="font-size: 14px; color: #334155;">You recently requested to reset your password for your Exprex Cargo account. Click the button below to proceed:</p>
       <div style="text-align: center; margin: 30px 0;">
         <a href="${resetUrl}" style="background: #dc2626; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">Reset Password</a>
       </div>
@@ -142,7 +142,7 @@ const sendPasswordResetEmail = async (user, token) => {
 
   return sendEmail({
     to: user.email,
-    subject: 'Password Reset Instructions - Express Cargo',
+    subject: 'Password Reset Instructions - Exprex Cargo',
     html,
     template: 'custom',
     event: 'USER_PASSWORD_RESET',
