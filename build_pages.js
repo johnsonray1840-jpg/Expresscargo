@@ -21,8 +21,9 @@ function appendBeforeClosingBody(html, injection) {
 function transformHtml(content, pageName) {
   let res = content;
 
-  // 0. Remove misleading comments containing </body> in the head
+  // 0. Remove misleading comments containing </body> in the head and strip Smartsupp chat widget
   res = res.replace(/<!--\s*Alpine\.js loaded once before <\/body>\s*-->/gi, '<!-- Alpine.js -->');
+  res = res.replace(/<!--\s*Smartsupp Live Chat script\s*-->[\s\S]*?<noscript>[\s\S]*?Smartsupp[\s\S]*?<\/noscript>/gi, '');
 
   // 1. Replace all image & asset URLs to local images/ and js/
   res = res.replace(/https?:\/\/[^\/]+\/(storage\/app\/public\/photos|temp\/custom\/images[^\"]*)\/(.+?\.(webp|png|jpg|jpeg|svg|gif))/g, (match, p1, filename) => {
