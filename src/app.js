@@ -9,9 +9,13 @@ const morgan = require('morgan');
 const errorHandler = require('./middleware/errorHandler');
 const mongoSanitizer = require('./middleware/mongoSanitize');
 const { apiLimiter } = require('./middleware/rateLimiter');
+const connectDB = require('./config/db');
 
 // Initialize Express App
 const app = express();
+
+// Trust reverse proxy (Vercel, Render, Nginx) for accurate rate limiting & req.ip
+app.set('trust proxy', 1);
 
 // Security Headers
 app.use(
@@ -46,6 +50,14 @@ app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 
 // NoSQL Query Injection Sanitizer
 app.use(mongoSanitizer);
+
+// Ensure MongoDB connection on serverless cold starts before API handlers
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+  } catch (_) {}
+  next();
+});
 
 // Rate Limiter for API Endpoints
 app.use('/api', apiLimiter);
